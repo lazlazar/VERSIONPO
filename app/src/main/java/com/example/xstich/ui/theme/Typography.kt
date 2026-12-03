@@ -11,3 +11,10 @@ val Lora = FontFamily(
         weight = FontWeight.Normal
     )
 )
+
+val Nunito = FontFamily(
+    Font(
+        resId = R.font.nunito_regular,
+        weight = FontWeight.Normal
+    )
+)
