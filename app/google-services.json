@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1069597867428",
+    "project_id": "xstich",
+    "storage_bucket": "xstich.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1069597867428:android:d91cb736edfe8a12cfd531",
+        "android_client_info": {
+          "package_name": "com.example.xstich"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3PERm1nJyuhBL6TpM0y_xhlHjZeFDJCs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
