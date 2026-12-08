@@ -75,6 +75,9 @@ import androidx.compose.foundation.layout.Row
  import com.example.xstich.data.ProjectDao
  import androidx.compose.runtime.collectAsState
 
+ import com.example.xstich.ui.auth.AuthScreen
+ import com.google.firebase.auth.FirebaseAuth
+
  class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -84,7 +87,9 @@ import androidx.compose.foundation.layout.Row
         setContent {
             XStichTheme {
                 var showSplash by remember { mutableStateOf(true) }
-
+                var isLoggedIn by remember {
+                    mutableStateOf(FirebaseAuth.getInstance().currentUser != null)
+                }
                 LaunchedEffect(Unit) {
                     delay(2000)
                     showSplash = false
@@ -92,8 +97,14 @@ import androidx.compose.foundation.layout.Row
 
                 if (showSplash) {
                     SplashScreen()
-                } else {
+                } else if (isLoggedIn) {
                     HomeScreen(projectDao)
+                } else {
+                    AuthScreen(
+                        onAuthSuccess = {
+                            isLoggedIn = true
+                        }
+                    )
                 }
             }
         }
