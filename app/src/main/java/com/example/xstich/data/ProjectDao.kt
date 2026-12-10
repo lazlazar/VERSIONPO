@@ -12,12 +12,12 @@ interface ProjectDao {
     @Insert
     suspend fun insertProject(project: ProjectEntity)
 
-    @Query("SELECT * FROM projects ORDER BY id DESC")
-    fun getAllProjects(): Flow<List<ProjectEntity>>
+    @Query("SELECT * FROM projects WHERE userId = :userId ORDER BY id DESC")
+    fun getAllProjects(userId: String): Flow<List<ProjectEntity>>
 
     @Update
     suspend fun updateProject(project: ProjectEntity)
 
-    @Query("DELETE FROM projects WHERE id = :projectId")
-    suspend fun deleteProject(projectId: Int)
+    @Query("DELETE FROM projects WHERE id = :projectId AND userId = :userId")
+    suspend fun deleteProject(projectId: Int, userId: String)
 }

@@ -5,7 +5,9 @@ import com.google.firebase.auth.FirebaseAuth
 class AuthRepository {
 
     private val auth = FirebaseAuth.getInstance()
-
+    fun getCurrentUserId(): String? {
+        return auth.currentUser?.uid
+    }
     // регистрация
     fun register(
         email: String,

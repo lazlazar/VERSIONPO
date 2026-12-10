@@ -78,6 +78,8 @@ import androidx.compose.foundation.layout.Row
  import com.example.xstich.ui.auth.AuthScreen
  import com.google.firebase.auth.FirebaseAuth
 
+ import com.example.xstich.ui.project.CreateProjectScreen
+
  class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -150,12 +152,26 @@ import androidx.compose.foundation.layout.Row
 
  @Composable
  fun HomeScreen(projectDao: ProjectDao) {
-     val projects by projectDao.getAllProjects().collectAsState(initial = emptyList())
+     var showCreateProject by remember { mutableStateOf(false) }
+     val userId = FirebaseAuth.getInstance().currentUser?.uid.orEmpty()
+     val projects by projectDao.getAllProjects(userId).collectAsState(initial = emptyList())
+
+     if (showCreateProject) {
+         CreateProjectScreen(
+             onBack = {
+                 showCreateProject = false
+             }
+         )
+         return
+     }
+
      Scaffold(
          containerColor = Cream,
          floatingActionButton = {
              FloatingActionButton(
-                 onClick = {},
+                 onClick = {
+                     showCreateProject = true
+                 },
                  modifier = Modifier.size(60.dp),
                  shape = CircleShape,
                  containerColor = Olive,
