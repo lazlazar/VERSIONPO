@@ -311,7 +311,7 @@ import androidx.compose.foundation.layout.Row
                      contentAlignment = Alignment.Center
                  ) {
                      Text(
-                         text = "Здесь пока нет проектов.\nДобавь свой первый проект!",
+                         text = "Каждая вышивка начинается с идеи!",
                          color = DarkBrown,
                          fontSize = 18.sp,
                          fontFamily = Lora,
