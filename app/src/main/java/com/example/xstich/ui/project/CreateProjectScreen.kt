@@ -50,7 +50,7 @@ fun CreateProjectScreen(
                 }
 
                 Text(
-                    text = "Новый проект",
+                    text = "Создание проекта",
                     color = DarkBrown,
                     fontSize = 22.sp,
                     fontFamily = Lora,
