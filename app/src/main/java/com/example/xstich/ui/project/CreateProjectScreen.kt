@@ -225,7 +225,7 @@ fun CreateProjectScreen(
                 Text(
                     text = "Создать проект",
                     fontFamily = Nunito,
-                    fontSize = 16.sp,
+                    fontSize = 17.sp,
                     fontWeight = FontWeight.SemiBold
                 )
             }
