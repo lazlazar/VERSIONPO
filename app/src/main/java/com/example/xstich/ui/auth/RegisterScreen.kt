@@ -61,7 +61,7 @@ fun RegisterScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Начни собирать историю своих вышивок",
+                text = "Твоя творческая история начинается здесь",
                 color = DarkBrown.copy(alpha = 0.7f),
                 fontSize = 15.sp,
                 fontFamily = Nunito,
