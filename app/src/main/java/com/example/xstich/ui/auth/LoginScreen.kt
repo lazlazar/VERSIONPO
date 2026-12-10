@@ -57,7 +57,7 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Продолжай историю своих вышивок",
+                text = "Рады видеть тебя снова!",
                 color = DarkBrown.copy(alpha = 0.7f),
                 fontSize = 15.sp,
                 fontFamily = Nunito,
